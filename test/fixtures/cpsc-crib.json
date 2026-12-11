@@ -1,0 +1,25 @@
+[
+  {
+    "RecallID": 9001, "RecallNumber": "TEST-001", "RecallDate": "2024-05-02T00:00:00",
+    "Title": "Example Co. Recalls Drop-Side Cribs Due to Entrapment Hazard",
+    "Description": "Synthetic test record. The drop-side can detach.",
+    "URL": "https://www.cpsc.gov/Recalls/example-001",
+    "Products": [{ "Name": "Drop-side crib", "Model": "DS-4410, DS-4420", "Type": "Cribs" }],
+    "Manufacturers": [{ "Name": "Example Co.", "CompanyID": "1" }],
+    "ProductUPCs": [{ "UPC": "012345678905" }],
+    "Hazards": [{ "Name": "The drop-side can detach, creating a gap that can entrap a child." }],
+    "Remedies": [{ "Name": "Stop using the crib and contact Example Co. for a free repair kit." }],
+    "Images": [{ "URL": "https://www.cpsc.gov/example.jpg" }]
+  },
+  {
+    "RecallID": 9002, "RecallNumber": "TEST-002", "RecallDate": "2019-01-10T00:00:00",
+    "Title": "Other Brand Recalls Crib Mattresses",
+    "Description": "Synthetic test record.",
+    "URL": "https://www.cpsc.gov/Recalls/example-002",
+    "Products": [{ "Name": "Crib mattress", "Model": "M-200" }],
+    "Manufacturers": [{ "Name": "Other Brand" }],
+    "Hazards": [{ "Name": "Fails flammability standard." }],
+    "Remedies": [{ "Name": "Refund." }],
+    "Images": []
+  }
+]

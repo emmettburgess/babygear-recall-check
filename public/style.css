@@ -1,0 +1,20 @@
+*, *::before, *::after { box-sizing: border-box; }
+:root { font-family: system-ui, sans-serif; color: #1d232a; background: #f7f7f5; line-height: 1.45; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.lead { margin: 0 0 20px; color: #4a525b; }
+form { display: grid; gap: 12px; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #e2e2de; }
+label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+input { width: 100%; min-width: 0; font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid #c9ccd0; border-radius: 6px; }
+.row { display: grid; grid-template-columns: 1fr 1fr 90px; gap: 12px; }
+button { font: inherit; font-weight: 600; padding: 10px; border: 0; border-radius: 6px; background: #1f5f8b; color: #fff; cursor: pointer; }
+.warning { font-size: .9rem; background: #fff6e0; border: 1px solid #f0d58a; padding: 10px 12px; border-radius: 8px; }
+#status { margin: 16px 0 8px; font-weight: 600; }
+#results { list-style: none; padding: 0; display: grid; gap: 12px; }
+.card { display: grid; grid-template-columns: auto 1fr; gap: 14px; background: #fff; border: 1px solid #e2e2de; border-radius: 10px; padding: 14px; }
+.card img { width: 96px; height: 96px; object-fit: contain; }
+.card h2 { font-size: 1.05rem; margin: 2px 0 8px; }
+.card p { margin: 4px 0; font-size: .92rem; }
+.meta, .why { color: #5e6770; font-size: .82rem !important; }
+footer { text-align: center; font-size: .8rem; color: #5e6770; padding: 24px; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } .card { grid-template-columns: 1fr; } }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Used baby gear recall check</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Check used baby gear for recalls</h1>
+    <p class="lead">Before you buy a used crib, stroller, high chair or car seat, search US government recall data.</p>
+
+    <form id="search">
+      <label>Item <input name="q" placeholder="e.g. drop-side crib, inclined sleeper" autocomplete="off"></label>
+      <div class="row">
+        <label>Brand <input name="brand" placeholder="optional"></label>
+        <label>Model number <input name="model" placeholder="optional, from the label"></label>
+        <label class="year">Year <input name="year" inputmode="numeric" placeholder="optional"></label>
+      </div>
+      <button type="submit">Check recalls</button>
+    </form>
+
+    <p class="warning">No recall found does not mean an item is safe. Always compare the model number on the item's label with the recall notice.</p>
+
+    <div id="status" role="status"></div>
+    <ol id="results"></ol>
+  </main>
+  <footer>Data from <a href="https://www.saferproducts.gov">CPSC</a> and <a href="https://www.nhtsa.gov/recalls">NHTSA</a>. A prototype, not affiliated with either agency.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
