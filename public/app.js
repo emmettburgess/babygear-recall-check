@@ -23,6 +23,8 @@ function card(r) {
     el('h2', {}, r.url ? el('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.title) : r.title),
   );
   if (models) body.append(el('p', {}, el('strong', {}, 'Models: '), models));
+  if (r.madeFrom || r.madeTo) body.append(el('p', {}, el('strong', {}, 'Made: '), `${r.madeFrom || '…'} to ${r.madeTo || '…'} (check the date on the label)`));
+  if (r.units) body.append(el('p', {}, el('strong', {}, 'Units affected: '), r.units.toLocaleString()));
   if (r.hazard) body.append(el('p', {}, el('strong', {}, 'Hazard: '), r.hazard));
   if (r.remedy) body.append(el('p', {}, el('strong', {}, 'Remedy: '), r.remedy));
   if (r.match.reasons.length) body.append(el('p', { class: 'why' }, 'Why it matched: ' + r.match.reasons.join(', ')));
