@@ -77,3 +77,61 @@ test('brand alone adds to the score', () => {
   const r = normalizeCpsc(fixture('cpsc-crib.json')[0]);
   assert.ok(scoreRecall(r, { q: 'crib', brand: 'example co' }).score > scoreRecall(r, { q: 'crib' }).score);
 });
+
+test('NHTSA dates are DD/MM/YYYY and normalize to ISO', () => {
+  const { normalizeNhtsa, nhtsaDate } = require('../lib/sources');
+  assert.equal(nhtsaDate('28/08/2019'), '2019-08-28');
+  const r = normalizeNhtsa(fixture('nhtsa-seat.json').results[0]);
+  assert.equal(r.date, '2024-03-12', 'fixture raw date 12/03/2024 is DD/MM/YYYY');
+});
+
+test('CPSC label model buried in the description is extracted', () => {
+  const rec = {
+    RecallID: 1, RecallNumber: 'X-1', RecallDate: '2026-08-06T00:00:00', Title: 'Mattresses Recalled',
+    Description: '"Product Model: BYL001" is printed on a label inside the cover.',
+    Products: [{ Name: 'Mattress', Model: '' }], Manufacturers: [], ProductUPCs: [], Hazards: [], Remedies: [], Images: [],
+  };
+  const r = normalizeCpsc(rec);
+  assert.equal(r.products[0].model, 'BYL001');
+});
+
+test('model number named only in the description still scores a match', () => {
+  const rec = {
+    RecallID: 1, RecallNumber: 'X-1', RecallDate: '2026-08-06T00:00:00', Title: 'Mattresses Recalled',
+    Description: '"Product Model: BYL001" is printed on a label inside the cover.',
+    Products: [{ Name: 'Mattress', Model: '' }], Manufacturers: [], ProductUPCs: [], Hazards: [], Remedies: [], Images: [],
+  };
+  const r = normalizeCpsc(rec);
+  assert.ok(scoreRecall(r, { q: 'mattress', model: 'BYL001' }).reasons.includes('model or UPC number matches'));
+});
+
+test('punctuation-insensitive search finds the Rock \'n Play recall', async () => {
+  const record = {
+    RecallID: 19105, RecallNumber: '19-105', RecallDate: '2019-04-12T00:00:00',
+    Title: "Fisher-Price Recalls Rock 'n Play Sleepers Due to Reports of Deaths",
+    Description: 'Synthetic record shaped like the real recall.',
+    Products: [{ Name: "Rock 'n Play Sleeper", Model: '' }], Manufacturers: [{ Name: 'Fisher-Price' }],
+    ProductUPCs: [], Hazards: [], Remedies: [], Images: [],
+  };
+  // Simulates CPSC's exact-substring matching, punctuation included.
+  const cpscSubstringFetch = async (url) => {
+    const u = new URL(url);
+    if (u.host !== CPSC) return { ok: true, status: 200, json: async () => ({ results: [] }) };
+    const term = (u.searchParams.get('ProductName') || u.searchParams.get('RecallTitle') || '').toLowerCase();
+    const hay = (record.Title + ' ' + record.Products[0].Name).toLowerCase();
+    return { ok: true, status: 200, json: async () => (term && hay.includes(term) ? [record] : []) };
+  };
+  const out = await search({ q: 'Rock n Play' }, cpscSubstringFetch);
+  assert.equal(out.total, 1);
+  assert.equal(out.results[0].id, '19-105');
+});
+
+test('an NHTSA HTTP 400 (not a vehicle make) is an empty result, not an error', async () => {
+  const f = async (url) => {
+    if (new URL(url).host === NHTSA) return { ok: false, status: 400, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => [] };
+  };
+  const out = await search({ brand: 'Graco', model: '4Ever', year: '2020' }, f);
+  assert.deepEqual(out.errors, []);
+  assert.equal(out.total, 0);
+});
