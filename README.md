@@ -20,6 +20,6 @@ The browser talks only to this server, which calls the government APIs, so CORS 
 
 ## Status and open questions
 
-- The API calls have only been tested against synthetic fixtures shaped like the documented responses. Run a few real searches first to confirm the fields.
-- It's not yet confirmed whether NHTSA's `recallsByVehicle` returns child car seat recalls. If not, car seats need another source.
+- Verified against the live APIs on 2026-12-13. CPSC fields match the documented shape, with two surprises now handled: real records usually leave `Products[].Model` empty (the model number is often only in the description, e.g. "Product Model: BYL001"), and CPSC substring matching is punctuation-sensitive, so searches run spelling variants ("Rock n Play" and "Rock 'n Play" now return the same recalls).
+- NHTSA's `recallsByVehicle` does **not** return child car seat recalls: it covers vehicles only, and child-seat brands (Graco, Chicco, Evenflo) answer HTTP 400, which the app now treats as an empty result rather than an error. Car seats still need a proper child-seat/equipment source; until then they are covered only as far as CPSC reaches. NHTSA dates arrive as DD/MM/YYYY and are normalized to ISO.
 - openFDA (formula and baby food recalls) is planned but not wired in yet.
